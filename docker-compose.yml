@@ -1,0 +1,12 @@
+name: botanary-frontend-dev
+
+services:
+  frontend:
+    build:
+      context: .
+      target: runtime
+    image: botanary-frontend:dev
+    container_name: botanary-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "5173:8080"

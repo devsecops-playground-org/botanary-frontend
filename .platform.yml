@@ -1,0 +1,21 @@
+project: botanary
+component: frontend
+type: frontend
+runtime: node
+package_manager: npm
+
+test:
+  command: npm run test:ci
+  lint: npm run typecheck
+  coverage_min: 60
+  ai_review: false
+
+deploy:
+  target: vercel
+  environments:
+    staging:
+      branch: deploy/staging
+      url: https://staging.botanary.dev
+    production:
+      branch: deploy/prod
+      url: https://botanary.dev
